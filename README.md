@@ -45,6 +45,16 @@ URLs. Schedule the Actor (e.g. hourly) and diff the dataset, or pass
 }
 ```
 
+## Tests
+
+```
+python3 tests/test_check.py
+```
+
+Covers invalid-URL rejection, a live `https://example.com/` check
+(status/title/hash/cert/alerts), change alerts, and batch shape.
+Requires live network access to example.com.
+
 ## Pricing
 
 Pay per event: one `url-checked` event per URL actually checked.
