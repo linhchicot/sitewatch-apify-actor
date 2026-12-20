@@ -1,0 +1,160 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "properties": {
+            "alerts": {
+                "items": {
+                    "type": "string"
+                },
+                "title": "Alerts",
+                "type": "array"
+            },
+            "billable": {
+                "description": "True only when the URL was actually fetched (HTTP response received); only billable rows are charged.",
+                "title": "Billable",
+                "type": "boolean"
+            },
+            "certDaysRemaining": {
+                "nullable": true,
+                "title": "TLS cert days remaining",
+                "type": "integer"
+            },
+            "checkedAt": {
+                "title": "Checked at (UTC)",
+                "type": "string"
+            },
+            "error": {
+                "description": "Present when the URL was invalid, blocked (non-public), or could not be fetched. Such rows are never charged.",
+                "nullable": true,
+                "title": "Error",
+                "type": "string"
+            },
+            "finalUrl": {
+                "description": "URL after following redirects (absent when the URL was not fetched).",
+                "nullable": true,
+                "title": "Final URL",
+                "type": "string"
+            },
+            "ok": {
+                "description": "True when an HTTP response with status 200-399 was received.",
+                "title": "OK",
+                "type": "boolean"
+            },
+            "responseMs": {
+                "nullable": true,
+                "title": "Response time (ms)",
+                "type": "integer"
+            },
+            "securityHeaders": {
+                "nullable": true,
+                "properties": {
+                    "content-security-policy": {
+                        "type": "boolean"
+                    },
+                    "referrer-policy": {
+                        "type": "boolean"
+                    },
+                    "strict-transport-security": {
+                        "type": "boolean"
+                    },
+                    "x-content-type-options": {
+                        "type": "boolean"
+                    },
+                    "x-frame-options": {
+                        "type": "boolean"
+                    }
+                },
+                "title": "Security headers present",
+                "type": "object"
+            },
+            "sha256": {
+                "nullable": true,
+                "title": "SHA-256 of body",
+                "type": "string"
+            },
+            "status": {
+                "nullable": true,
+                "title": "HTTP status",
+                "type": "integer"
+            },
+            "title": {
+                "nullable": true,
+                "title": "Page title",
+                "type": "string"
+            },
+            "url": {
+                "description": "URL as provided in the input.",
+                "title": "URL",
+                "type": "string"
+            }
+        },
+        "required": [
+            "url",
+            "ok",
+            "billable",
+            "alerts",
+            "checkedAt"
+        ],
+        "type": "object"
+    },
+    "views": {
+        "overview": {
+            "display": {
+                "component": "table",
+                "properties": {
+                    "alerts": {
+                        "format": "array",
+                        "label": "Alerts"
+                    },
+                    "billable": {
+                        "format": "boolean",
+                        "label": "Billable"
+                    },
+                    "certDaysRemaining": {
+                        "format": "number",
+                        "label": "Cert days left"
+                    },
+                    "checkedAt": {
+                        "format": "date",
+                        "label": "Checked at"
+                    },
+                    "ok": {
+                        "format": "boolean",
+                        "label": "OK"
+                    },
+                    "responseMs": {
+                        "format": "number",
+                        "label": "Response (ms)"
+                    },
+                    "status": {
+                        "format": "number",
+                        "label": "Status"
+                    },
+                    "title": {
+                        "format": "text",
+                        "label": "Title"
+                    },
+                    "url": {
+                        "format": "link",
+                        "label": "URL"
+                    }
+                }
+            },
+            "title": "Overview",
+            "transformation": {
+                "fields": [
+                    "url",
+                    "ok",
+                    "status",
+                    "responseMs",
+                    "title",
+                    "certDaysRemaining",
+                    "alerts",
+                    "billable",
+                    "checkedAt"
+                ]
+            }
+        }
+    }
+}

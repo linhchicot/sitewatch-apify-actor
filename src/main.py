@@ -7,6 +7,15 @@ import sys
 from check import run_checks
 
 
+def should_charge(row):
+    """Pay-per-event only for URLs actually fetched (HTTP response received).
+
+    Invalid, blocked (private/SSRF), DNS-failed, timed-out or otherwise
+    unfetched URLs have billable=False and are never charged.
+    """
+    return bool(row.get("billable"))
+
+
 async def main():
     try:
         from apify import Actor
@@ -22,12 +31,14 @@ async def main():
         rows = run_checks(urls, data.get("timeoutSeconds", 15), data.get("expected"))
         for row in rows:
             await Actor.push_data(row)
-            # Pay-per-event: one billable event per URL actually checked.
-            # No-op until PPE pricing is configured in the Console.
-            try:
-                await Actor.charge("url-checked")
-            except Exception:
-                pass
+            # Pay-per-event: one billable event per URL actually fetched.
+            # Invalid/blocked/unfetched URLs are pushed for visibility but
+            # never charged. No-op until PPE pricing is set in the Console.
+            if should_charge(row):
+                try:
+                    await Actor.charge("url-checked")
+                except Exception:
+                    pass
 
 
 if __name__ == "__main__":

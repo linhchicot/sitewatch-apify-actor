@@ -1,0 +1,12 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "properties": {
+        "dataset": {
+            "description": "Dataset with one row per input URL: status, response time, title, SHA-256, security headers, TLS days remaining and alerts. Invalid, blocked or unfetched URLs appear as error rows and are never charged.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items",
+            "title": "Check results (one row per URL)",
+            "type": "string"
+        }
+    },
+    "title": "SiteWatch URL Checker output"
+}
